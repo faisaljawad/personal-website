@@ -123,7 +123,7 @@ export function Work() {
     <section id="work" className="mx-auto flex max-w-[1240px] flex-col gap-12 px-6 pt-32 sm:px-8 sm:pt-[140px]">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <h2 className="font-display text-[44px] leading-[1.02] font-extrabold tracking-[-0.035em] sm:text-[56px]">
-          Selected <span className="accent-word text-[1.14em]">work</span>
+          Selected <span className="accent-word text-[1.14em]">Work</span>
         </h2>
         <span className="text-subtle font-mono text-[13px]">
           {String(projects.length).padStart(2, "0")} PROJECTS · 2020 TO NOW

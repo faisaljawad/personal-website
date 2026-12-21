@@ -14,7 +14,7 @@ export function Hero() {
         <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-7 pb-12 lg:pb-[88px]">
           <div className="flex items-center gap-2.5 self-start rounded-full border border-[#23262f] bg-[#0e1015] py-2 pr-4 pl-3 text-sm text-[#c9cdd6]">
             <span className="pulse bg-accent size-[9px] rounded-full" />
-            Open to new projects and full-time roles
+            Open to New Projects and Full-Time Roles
           </div>
           <h1 className="font-display text-[52px] leading-[0.98] font-extrabold tracking-[-0.035em] sm:text-[72px] lg:text-[84px]">
             I turn ideas into products that <span className="accent-word text-[1.14em]">scale.</span>
