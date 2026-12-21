@@ -73,7 +73,7 @@ export function Hero() {
           />
           <div className="absolute top-[84px] left-0 flex flex-col gap-0.5 rounded-2xl border border-[#2a2e38] bg-[#12151c]/90 px-[18px] py-3.5 backdrop-blur sm:-left-7">
             <span className="font-display text-accent text-3xl font-extrabold">6+ yrs</span>
-            <span className="text-muted text-[13px]">shipping production code</span>
+            <span className="text-muted text-[13px]">Shipping Production Code</span>
           </div>
           <div className="absolute right-0 bottom-[100px] flex sm:bottom-[150px] items-center gap-3 rounded-2xl border border-[#2a2e38] bg-[#12151c]/90 px-[18px] py-3.5 backdrop-blur sm:-right-5">
             <span className="bg-accent/10 text-accent flex size-[38px] items-center justify-center rounded-[10px]">
@@ -81,7 +81,7 @@ export function Hero() {
             </span>
             <span className="flex flex-col">
               <span className="text-[15px] font-semibold">AI · RAG · LLMs</span>
-              <span className="text-muted text-[13px]">in production</span>
+              <span className="text-muted text-[13px]">In Production</span>
             </span>
           </div>
           <div className="absolute bottom-7 left-6 flex flex-col gap-0.5 rounded-[14px] border border-[#2a2e38] bg-[#12151c]/90 px-4 py-3 backdrop-blur">

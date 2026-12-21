@@ -42,21 +42,21 @@ export function Expertise() {
           <span className="font-mono text-xs tracking-widest">API PERFORMANCE</span>
           <div>
             <div className={big}>~50%</div>
-            <p className="mt-2 leading-snug">faster responses on a high-traffic Node.js app</p>
+            <p className="mt-2 leading-snug">Faster responses on a high-traffic Node.js app</p>
           </div>
         </div>
         <div className={card}>
           <span className={label}>PAGE SPEED</span>
           <div>
             <div className={big}>80%</div>
-            <p className="text-muted mt-2 leading-snug">faster page loads with SSR and compression</p>
+            <p className="text-muted mt-2 leading-snug">Faster page loads with SSR and compression</p>
           </div>
         </div>
         <div className={card}>
           <span className={label}>REAL-TIME</span>
           <div>
             <div className={big}>90%</div>
-            <p className="text-muted mt-2 leading-snug">faster chat after moving to Socket.io</p>
+            <p className="text-muted mt-2 leading-snug">Faster chat after moving to Socket.io</p>
           </div>
         </div>
         <div className={card}>
