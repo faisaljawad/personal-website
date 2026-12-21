@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import { WhatsAppFab } from "@/components/Footer";
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-screen overflow-x-hidden font-sans">
         {children}
         <WhatsAppFab />
+        <Analytics />
       </body>
     </html>
   );
