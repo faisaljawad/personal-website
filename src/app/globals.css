@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #07080b;
+  --color-panel: #0f1116;
+  --color-panel-2: #14171e;
+  --color-line: #1f222b;
+  --color-line-2: #2a2e38;
+  --color-fg: #f3f4f6;
+  --color-muted: #a9afbc;
+  --color-subtle: #8e94a2;
+  --color-accent: #3df2a0;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-inter), sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-ink);
+}
+
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-fg);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(#ffffff0a 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff0a 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.accent-word {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-accent);
+  letter-spacing: -0.01em;
+}
+
+@keyframes pulse-ring {
+  from { box-shadow: 0 0 0 0 #3df2a080; }
+  to { box-shadow: 0 0 0 12px #3df2a000; }
+}
+.pulse { animation: pulse-ring 2s ease-out infinite; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 40s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pulse, .marquee-track { animation: none; }
+}
+
+/* Recommendations carousel */
+.recs-track {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2e38 transparent;
+}
+.recs-track::-webkit-scrollbar { height: 6px; }
+.recs-track::-webkit-scrollbar-thumb { background: #2a2e38; border-radius: 999px; }
+.recs-quote {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2e38 transparent;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
+}
+.recs-quote::-webkit-scrollbar { width: 4px; }
+.recs-quote::-webkit-scrollbar-thumb { background: #2a2e38; border-radius: 999px; }
