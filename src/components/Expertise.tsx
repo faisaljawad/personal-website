@@ -27,7 +27,7 @@ export function Expertise() {
             <span className="border-line-2 rounded-[10px] border px-3.5 py-2.5">PostgreSQL</span>
             <span className="text-subtle">→</span>
             <span className="text-accent border-accent/30 bg-accent/10 rounded-[10px] border px-3.5 py-2.5">
-              LLM + vector search
+              LLM + Vector Search
             </span>
           </div>
           <div className="flex flex-col gap-2.5">

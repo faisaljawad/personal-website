@@ -28,9 +28,9 @@ export default function LifeHubPage() {
               "An AI-powered learning platform for kids. Quizzes and assignments are generated with RAG over vector embeddings, every attempt is marked against clear criteria, and learners earn rewards they can withdraw to their Life Hub card.",
             meta: [
               { label: "Role", value: "Full Stack Developer" },
-              { label: "Product", value: "Learn-and-earn platform" },
-              { label: "AI", value: "LLM + RAG, vector embeddings" },
-              { label: "Payments", value: "Dash API card withdrawals" },
+              { label: "Product", value: "Learn-and-earn Platform" },
+              { label: "AI", value: "LLM + RAG, Vector Embeddings" },
+              { label: "Payments", value: "Dash API Card Withdrawals" },
             ],
             built: [
               {

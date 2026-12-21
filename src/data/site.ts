@@ -18,7 +18,14 @@ export const profile = {
 export const whatsappLink = (text = "Hi Faisal, I found your portfolio and would like to talk about a project.") =>
   `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(text)}`;
 
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://faisaljawad.vercel.app";
+// Public address used for share previews (WhatsApp, LinkedIn), the sitemap and robots.txt.
+// NEXT_PUBLIC_SITE_URL wins (set it when you add a custom domain). Otherwise Vercel's
+// production URL is used, which Vercel provides automatically at build time.
+const vercelProductionUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (vercelProductionUrl ? `https://${vercelProductionUrl}` : "http://localhost:3000")
+).replace(/\/$/, "");
 
 export const techMarquee = [
   "Next.js",
@@ -90,7 +97,7 @@ const fantasyStarsArchitecture: Architecture = {
   top: [
     { title: "Mobile Apps", detail: "React Native · iOS and Android" },
     { title: "Analytics and Crashes", detail: "Google Tag Manager · Firebase Crashlytics", variant: "dashed" },
-    { title: "Admin Back office", detail: "Next.js" },
+    { title: "Admin Back Office", detail: "Next.js" },
   ],
   sideLinked: 1,
   hub: {
