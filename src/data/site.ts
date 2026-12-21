@@ -88,36 +88,36 @@ export type Project = {
 const fantasyStarsArchitecture: Architecture = {
   caption: "Azure · GitHub Actions",
   top: [
-    { title: "Mobile apps", detail: "React Native · iOS and Android" },
-    { title: "Analytics and crashes", detail: "Google Tag Manager · Firebase Crashlytics", variant: "dashed" },
-    { title: "Admin back office", detail: "Next.js" },
+    { title: "Mobile Apps", detail: "React Native · iOS and Android" },
+    { title: "Analytics and Crashes", detail: "Google Tag Manager · Firebase Crashlytics", variant: "dashed" },
+    { title: "Admin Back office", detail: "Next.js" },
   ],
   sideLinked: 1,
   hub: {
     title: "REST API · Node.js + TypeScript",
-    detail: "Multi-tenant Auth · Players and Teams · Trading · training · cron jobs · invoice verification",
+    detail: "Multi-Tenant Auth · Players and Teams · Trading · Training · Cron Jobs · Invoice verification",
     variant: "hub",
   },
   bottom: [
-    { title: "MySQL", detail: "multi-tenant data" },
-    { title: "Redis", detail: "cache and sessions" },
-    { title: "Azure Blob", detail: "5-minute SAS tokens" },
-    { title: "Firebase FCM", detail: "push notifications" },
+    { title: "MySQL", detail: "Multi-Tenant Data" },
+    { title: "Redis", detail: "Cache and Sessions" },
+    { title: "Azure Blob", detail: "5-minute SAS Tokens" },
+    { title: "Firebase FCM", detail: "Push Notifications" },
   ],
 };
 
 const lifeHubArchitecture: Architecture = {
   caption: "AI · RAG · payouts",
-  top: [{ title: "Learner app", detail: "kids take quizzes and assignments" }],
+  top: [{ title: "Learner app", detail: "Kids take quizzes and assignments" }],
   hub: {
     title: "Life Hub API",
-    detail: "marking criteria · winning streaks · rewards engine",
+    detail: "Marking Criteria · Winning Streaks · Rewards Engine",
     variant: "hub",
   },
   bottom: [
-    { title: "AI generation", detail: "LLM + RAG quiz builder" },
-    { title: "Vector database", detail: "embeddings for retrieval" },
-    { title: "Dash API", detail: "withdrawals to Life Hub cards" },
+    { title: "AI Generation", detail: "LLM + RAG quiz builder" },
+    { title: "Vector Database", detail: "Embeddings for retrieval" },
+    { title: "Dash API", detail: "Withdrawals to Life Hub cards" },
   ],
 };
 
@@ -131,9 +131,9 @@ export const projects: Project[] = [
     caseStudy: true,
     tags: ["React Native", "Node.js", "TypeScript", "Next.js", "MySQL", "Redis", "Azure", "Firebase"],
     stats: [
-      { value: "10k+", label: "daily active users" },
-      { value: "6", label: "engineers led" },
-      { value: "2", label: "pipelines, dev + prod" },
+      { value: "10k+", label: "Daily active users" },
+      { value: "6", label: "Engineers led" },
+      { value: "2", label: "Pipelines, development + production" },
     ],
     architecture: fantasyStarsArchitecture,
   },
