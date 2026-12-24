@@ -75,7 +75,7 @@ export function Hero() {
             <span className="font-display text-accent text-3xl font-extrabold">6+ yrs</span>
             <span className="text-muted text-[13px]">Shipping Production Code</span>
           </div>
-          <div className="absolute right-0 bottom-[100px] flex sm:bottom-[150px] items-center gap-3 rounded-2xl border border-[#2a2e38] bg-[#12151c]/90 px-[18px] py-3.5 backdrop-blur sm:-right-5">
+          {/* <div className="absolute right-0 bottom-[100px] flex sm:bottom-[150px] items-center gap-3 rounded-2xl border border-[#2a2e38] bg-[#12151c]/90 px-[18px] py-3.5 backdrop-blur sm:-right-5">
             <span className="bg-accent/10 text-accent flex size-[38px] items-center justify-center rounded-[10px]">
               <SparkleIcon />
             </span>
@@ -83,9 +83,9 @@ export function Hero() {
               <span className="text-[15px] font-semibold">AI · RAG · LLMs</span>
               <span className="text-muted text-[13px]">In Production</span>
             </span>
-          </div>
+          </div> */}
           <div className="absolute bottom-7 left-6 flex flex-col gap-0.5 rounded-[14px] border border-[#2a2e38] bg-[#12151c]/90 px-4 py-3 backdrop-blur">
-            <span className="text-[15px] font-semibold">Principal Software Engineer</span>
+            <span className="text-[15px] font-semibold">{profile.role}</span>
             <span className="text-muted font-mono text-xs">@ {profile.currentCompany}</span>
           </div>
         </div>

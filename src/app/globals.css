@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* Keep Tailwind from scanning the chatbot model and index for class names: it slows builds by minutes. */
+@source not "../../models";
+@source not "../data/resume-index.json";
 
 @theme inline {
   --color-ink: #07080b;
@@ -81,3 +84,47 @@ body {
 }
 .recs-quote::-webkit-scrollbar { width: 4px; }
 .recs-quote::-webkit-scrollbar-thumb { background: #2a2e38; border-radius: 999px; }
+
+/* Résumé chat */
+/* Floating "Ask AI" button: a dark pill with an accent light running round its border. */
+.chat-fab {
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow: 0 0 28px #3df2a033, 0 10px 24px #00000080;
+}
+.chat-fab::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -2;
+  width: 300px;
+  aspect-ratio: 1;
+  background: conic-gradient(transparent 0 55%, #3df2a0 80%, #8be9ff 90%, transparent);
+  transform: translate(-50%, -50%);
+  animation: chat-fab-spin 3.5s linear infinite;
+}
+.chat-fab::after {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  z-index: -1;
+  border-radius: inherit;
+  background: #12151c;
+}
+@keyframes chat-fab-spin {
+  to { transform: translate(-50%, -50%) rotate(1turn); }
+}
+.chat-hint { animation: chat-hint-in 0.35s ease-out; }
+@keyframes chat-hint-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-fab::before { animation: none; background: #3df2a0; }
+  .chat-hint { animation: none; }
+}
+
+.chat-log {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2e38 transparent;
+}
