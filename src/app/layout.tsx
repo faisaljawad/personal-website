@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import { ChatWidget } from "@/components/ChatWidget";
 import { WhatsAppFab } from "@/components/Footer";
 import { profile, siteUrl } from "@/data/site";
 import "./globals.css";
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-screen overflow-x-hidden font-sans">
         {children}
         <WhatsAppFab />
+        <ChatWidget />
         <Analytics />
       </body>
     </html>

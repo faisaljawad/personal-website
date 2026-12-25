@@ -1,23 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { Project } from "@/data/site";
+import type { CaseStudyContent } from "@/data/case-studies";
 import { whatsappLink } from "@/data/site";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
 import { ArrowRight, WhatsAppIcon } from "./icons";
-
-export type CaseStudyContent = {
-  project: Project;
-  eyebrow: string;
-  titleMain: string;
-  titleAccent: string;
-  intro: string;
-  meta: { label: string; value: string }[];
-  stats?: { value: string; label: string }[];
-  owned?: string[];
-  built?: { title: string; detail: string }[];
-  challenges?: { title: string; problem: string; solution: string }[];
-  next: { href: string; name: string };
-};
 
 const sectionTitle = "font-display text-[36px] font-extrabold tracking-[-0.03em] sm:text-[40px]";
 
