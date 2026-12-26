@@ -26,6 +26,53 @@ Case study text is in `src/data/case-studies.ts`, and the pages are in `src/app/
 
 A chat button (above the WhatsApp button) opens an assistant that answers visitors' questions from the résumé PDF and the website's own content: projects, case studies, toolkit and recommendations. It declines other topics and points to WhatsApp or email, and it never guesses experience, salary or availability. It is free to run: the answers come from Groq's free plan, and everything else runs inside the site.
 
+### Architecture
+
+What runs where. Everything except Groq runs inside this Next.js app: the embedding model and the index ship with the chat function, so only the question, the matching passages and the answer ever leave Vercel.
+
+```mermaid
+flowchart TB
+    subgraph client["① Visitor's browser"]
+        Widget["ChatWidget.tsx<br/>Ask AI button · hint · chat panel"]
+        Markdown["ChatMarkdown.tsx<br/>renders the answer, no raw HTML"]
+        Store[("sessionStorage<br/>conversation, this tab only")]
+        Widget --> Markdown
+        Widget <--> Store
+    end
+
+    subgraph vercel["② Vercel"]
+        Firewall{{"Firewall rate rule (optional)"}}
+        subgraph fn["Function: POST /api/chat · route.ts"]
+            Guard["1 · Check<br/>rate-limit.ts: 20 msgs / 10 min per IP<br/>chat-limits.ts: 500 characters"]
+            Retrieve["2 · Retrieve<br/>embed.ts: question → vector<br/>search.ts: meaning + keywords"]
+            Build["3 · Prompt<br/>prompt.ts: rules + passages<br/>experience.ts: exact durations"]
+            Stream["5 · Stream guard<br/>strips invisible characters, fixes name typos,<br/>cuts off stalled answers"]
+            Guard --> Retrieve --> Build
+        end
+        Index[("resume-index.json<br/>51 passages + vectors, in memory")]
+        Model[("MiniLM model<br/>onnxruntime-node, no API")]
+        Secret[/"GROQ_API_KEY<br/>server-only"/]
+        Index -.-> Retrieve
+        Model -.-> Retrieve
+        Firewall --> Guard
+    end
+
+    Groq["③ Groq API · free plan<br/>4 · openai/gpt-oss-120b writes the answer<br/>groq.ts: 15 s timeout, 1 retry"]
+
+    subgraph buildtime["Build time · npm run index, before every dev and build"]
+        PDF["Résumé PDF<br/>public/resume/"] --> Indexer
+        Data["src/data/site.ts<br/>src/data/case-studies.ts"] --> Indexer
+        Indexer["scripts/index-resume.ts<br/>passages.ts · site-passages.ts"]
+    end
+
+    Widget -- "question + last 6 messages" --> Firewall
+    Build -- "system prompt + conversation" --> Groq
+    Secret -.-> Groq
+    Groq -- "token stream" --> Stream
+    Stream -- "plain-text stream" --> Widget
+    Indexer -- "writes, bundled with the function" --> Index
+```
+
 ### How it works
 
 It uses retrieval-augmented generation (RAG): the résumé and site content are split into short passages ahead of time, and each question is answered from only the passages that match it.
@@ -102,8 +149,9 @@ sequenceDiagram
 | `src/lib/groq.ts` | The Groq client and model. Server-only: the key never reaches the browser. |
 | `src/lib/rate-limit.ts` | Per-visitor limit, kept in server memory. |
 | `src/lib/chat-limits.ts` | The 500-character question limit, shared by the route and the panel. |
-| `src/app/api/chat/route.ts` | The endpoint: checks, search, prompt, streamed answer, friendly errors. |
-| `src/components/ChatWidget.tsx` | The chat button and panel: suggested questions, keyboard and mobile support. |
+| `src/app/api/chat/route.ts` | The endpoint: checks, search, prompt, streamed answer (with the stream guard), friendly errors. |
+| `src/components/ChatWidget.tsx` | The "Ask AI" button, the once-per-visit hint and the chat panel: suggested questions, keyboard and mobile support. |
+| `src/components/ChatMarkdown.tsx` | Renders the answer's simple Markdown (bold, bullets, links) without raw HTML. |
 | `models/all-MiniLM-L6-v2/` | The open-source embedding model (Apache 2.0, 23 MB). |
 
 ### Set up
